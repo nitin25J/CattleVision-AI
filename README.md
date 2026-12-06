@@ -167,3 +167,113 @@ flowchart TD
 | Backend API | Render | [cattlevision-backend.onrender.com](https://cattlevision-backend.onrender.com) |
 
 ---
+---
+
+## AI Model Architecture
+
+CattleVision AI uses **EfficientNet-B0**, a convolutional neural network (CNN) architecture, for image-based cattle breed classification.
+
+The model is fine-tuned using a cattle image dataset to recognize visual characteristics and distinguish between 18 selected Indian cattle breeds.
+
+PyTorch is used to implement the model and execute inference on uploaded cattle images.
+
+### Model Specifications
+
+| Component | Description |
+|---|---|
+| Model Architecture | EfficientNet-B0 |
+| Model Type | Convolutional Neural Network (CNN) |
+| Deep Learning Framework | PyTorch |
+| Learning Approach | Fine-Tuning |
+| Classification Task | Multi-Class Image Classification |
+| Output Classes | 18 Indian Cattle Breeds |
+| Test Accuracy | 90% |
+
+### Model Architecture Diagram
+
+The following diagram illustrates the conceptual flow of image data through the EfficientNet-B0 classification pipeline.
+
+```mermaid
+flowchart TD
+
+    A["Input Cattle Image"]
+
+    subgraph PREPROCESSING["IMAGE PREPROCESSING"]
+        B["Image Loading"]
+        C["Image Resizing"]
+        D["Normalization & Transformation"]
+    end
+
+    subgraph MODEL["EFFICIENTNET-B0 MODEL"]
+        E["Input Tensor"]
+        F["Convolutional Stem"]
+        G["MBConv Blocks"]
+        H["Feature Extraction"]
+        I["Global Average Pooling"]
+        J["Classification Layer"]
+    end
+
+    subgraph PREDICTION["CLASSIFICATION OUTPUT"]
+        K["18 Breed Class Scores"]
+        L["Predicted Breed"]
+    end
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+    K --> L
+
+    classDef blue fill:#082F55,stroke:#3B82F6,color:#FFFFFF,stroke-width:1.5px;
+
+    class A,B,C,D,E,F,G,H,I,J,K,L blue;
+
+    style PREPROCESSING fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+    style MODEL fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+    style PREDICTION fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+
+    linkStyle default stroke:#3B82F6,stroke-width:1.8px
+```
+
+### Deep Learning Workflow
+
+**1. Image Input**
+
+The system receives a cattle image uploaded by the user.
+
+**2. Image Preprocessing**
+
+The input image is prepared for model inference through image transformations and preprocessing.
+
+**3. Feature Extraction**
+
+EfficientNet-B0 processes the image through its convolutional layers and MBConv blocks to extract meaningful visual features.
+
+**4. Feature Aggregation**
+
+Global Average Pooling aggregates the extracted feature representations.
+
+**5. Classification**
+
+The classification layer generates scores corresponding to the 18 supported cattle breed categories.
+
+**6. Breed Prediction**
+
+The model selects the most likely breed based on the classification output.
+
+### Model Performance
+
+| Evaluation Metric | Result |
+|---|---:|
+| Test Accuracy | 90% |
+| Number of Classes | 18 |
+| Architecture | EfficientNet-B0 |
+| Framework | PyTorch |
+
+---
