@@ -73,3 +73,97 @@ The model performs image classification and generates a breed prediction, which 
 | Test Accuracy | 90% |
 
 ---
+---
+
+## System Architecture
+
+CattleVision AI follows a modular client-server architecture that integrates a web-based frontend with a backend inference API and a fine-tuned deep learning model.
+
+The system processes cattle images through a sequential pipeline, beginning with image upload and ending with breed prediction.
+
+### High-Level Architecture
+
+```mermaid
+flowchart TD
+    A["USER<br/>Cattle Image Upload"]
+
+    subgraph FRONTEND["PRESENTATION LAYER"]
+        B["Web Application"]
+        C["Image Upload Interface"]
+        D["Request Handler"]
+    end
+
+    subgraph BACKEND["BACKEND PROCESSING LAYER"]
+        E["Backend API<br/>Render"]
+        F["Image Reception"]
+        G["Image Preprocessing"]
+    end
+
+    subgraph AI["AI INFERENCE LAYER"]
+        H["EfficientNet-B0"]
+        I["PyTorch Inference"]
+        J["18-Class Classification"]
+        K["Breed Prediction"]
+    end
+
+    subgraph OUTPUT["RESPONSE LAYER"]
+        L["Prediction Response"]
+        M["Result Display"]
+    end
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+    K --> L
+    L --> M
+
+    classDef blue fill:#082F55,stroke:#3B82F6,color:#FFFFFF,stroke-width:1.5px;
+
+    class A,B,C,D,E,F,G,H,I,J,K,L,M blue;
+
+    style FRONTEND fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+    style BACKEND fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+    style AI fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+    style OUTPUT fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+
+    linkStyle default stroke:#3B82F6,stroke-width:1.8px
+```
+
+### Architecture Components
+
+| Layer | Component | Responsibility |
+|---|---|---|
+| Presentation | Web Application | Provides the user interface |
+| Presentation | Image Upload | Accepts cattle images |
+| Backend | Backend API | Receives image requests |
+| Backend | Image Preprocessing | Prepares images for model inference |
+| AI Inference | EfficientNet-B0 | Extracts image features |
+| AI Inference | PyTorch | Executes model inference |
+| Classification | 18-Class Classifier | Determines the predicted breed |
+| Response | Prediction Handler | Returns the prediction to the frontend |
+
+### Application Workflow
+
+1. **Image Upload:** The user selects and uploads a cattle image through the web application.
+2. **API Communication:** The frontend sends the image to the backend API.
+3. **Image Processing:** The backend receives and preprocesses the uploaded image.
+4. **Model Inference:** The processed image is passed to the fine-tuned EfficientNet-B0 model.
+5. **Breed Classification:** The model predicts the most likely breed among the 18 supported classes.
+6. **Response Generation:** The backend returns the prediction to the frontend.
+7. **Result Display:** The predicted cattle breed is presented to the user.
+
+### Deployment Architecture
+
+| Component | Platform | Deployment URL |
+|---|---|---|
+| Frontend | Vercel | [cattle-vision-ai-iota.vercel.app](https://cattle-vision-ai-iota.vercel.app/) |
+| Backend API | Render | [cattlevision-backend.onrender.com](https://cattlevision-backend.onrender.com) |
+
+---
