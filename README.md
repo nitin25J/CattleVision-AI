@@ -346,3 +346,103 @@ flowchart TD
     style INFERENCE fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
     style RESULT fill:#071B33,stroke:#3B82F6,stroke-width:2
 
+
+---
+
+## Dataset & Supported Indian Cattle Breeds
+
+CattleVision AI uses an image dataset containing cattle images for training and evaluating its deep learning classification model.
+
+The dataset supports a multi-class classification task involving **18 selected Indian cattle breeds**. Each image is associated with a breed category, enabling the model to learn visual characteristics and distinguish between different cattle breeds.
+
+### Dataset Overview
+
+| Attribute | Description |
+|---|---|
+| Dataset Type | Cattle Image Dataset |
+| Domain | Indian Cattle Breed Classification |
+| Data Format | Digital Images |
+| Classification Type | Multi-Class Classification |
+| Number of Categories | 18 |
+| Model Training Framework | PyTorch |
+| Model Architecture | EfficientNet-B0 |
+
+### Dataset Processing Workflow
+
+The following diagram illustrates the conceptual relationship between the image dataset, model development and classification.
+
+```mermaid
+flowchart TD
+
+    A["Cattle Image Dataset"]
+
+    subgraph DATA["DATA ORGANIZATION"]
+        B["Image Collection"]
+        C["Breed Category Labels"]
+        D["Labeled Image Dataset"]
+    end
+
+    subgraph PREPARATION["DATA PREPARATION"]
+        E["Image Loading"]
+        F["Image Preprocessing"]
+        G["Model-Compatible Image Data"]
+    end
+
+    subgraph DEVELOPMENT["MODEL DEVELOPMENT"]
+        H["EfficientNet-B0"]
+        I["Model Training & Fine-Tuning"]
+        J["Trained Classification Model"]
+    end
+
+    subgraph EVALUATION["MODEL EVALUATION"]
+        K["Test Dataset"]
+        L["Classification Evaluation"]
+        M["90% Test Accuracy"]
+    end
+
+    A --> B
+    A --> C
+    B --> D
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+    K --> L
+    L --> M
+
+    classDef blue fill:#082F55,stroke:#3B82F6,color:#FFFFFF,stroke-width:1.5px;
+
+    class A,B,C,D,E,F,G,H,I,J,K,L,M blue;
+
+    style DATA fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+    style PREPARATION fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+    style DEVELOPMENT fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+    style EVALUATION fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+
+    linkStyle default stroke:#3B82F6,stroke-width:1.8px
+```
+
+### Supported Breed Classification
+
+The classification model supports 18 selected Indian cattle breed categories.
+
+| Attribute | Value |
+|---|---|
+| Total Supported Breeds | 18 |
+| Classification Approach | Multi-Class Classification |
+| Prediction Architecture | Fine-Tuned EfficientNet-B0 |
+| Inference Framework | PyTorch |
+
+*The individual breed names will be documented here once the actual model class mapping is available. This avoids introducing incorrect breed labels into the project documentation.*
+
+### Dataset and Model Relationship
+
+The dataset provides the visual examples used to develop the classification model.
+
+The trained model learns image representations associated with the supported breed categories and uses these learned representations to generate predictions for previously unseen input images.
+
+---
