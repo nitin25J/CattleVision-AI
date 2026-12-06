@@ -441,6 +441,109 @@ The classification model supports 18 selected Indian cattle breed categories.
 
 ### Dataset and Model Relationship
 
+
+---
+
+## Model Training, Fine-Tuning & Evaluation
+
+CattleVision AI uses a fine-tuned **EfficientNet-B0** deep learning model implemented with PyTorch.
+
+The model is adapted for Indian cattle breed identification through a supervised image classification task involving 18 selected breed categories.
+
+The training process enables the model to learn distinguishing visual features from cattle images and use these learned representations to classify previously unseen images.
+
+### Training Architecture
+
+```mermaid
+flowchart TD
+
+    A["Labeled Cattle Image Dataset"]
+
+    subgraph PREPARATION["DATA PREPARATION"]
+        B["Image Loading"]
+        C["Image Preprocessing"]
+        D["Breed Label Association"]
+    end
+
+    subgraph MODEL["MODEL CONFIGURATION"]
+        E["EfficientNet-B0"]
+        F["Fine-Tuning"]
+        G["18-Class Classification"]
+    end
+
+    subgraph TRAINING["MODEL TRAINING"]
+        H["Training Images"]
+        I["Forward Propagation"]
+        J["Classification Output"]
+        K["Loss Calculation"]
+        L["Backpropagation"]
+        M["Weight Optimization"]
+    end
+
+    subgraph EVALUATION["MODEL EVALUATION"]
+        N["Trained Model"]
+        O["Test Image Dataset"]
+        P["Prediction & Evaluation"]
+        Q["90% Test Accuracy"]
+    end
+
+    A --> B
+    A --> D
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+    K --> L
+    L --> M
+    M --> I
+    M --> N
+    N --> O
+    O --> P
+    P --> Q
+
+    classDef blue fill:#082F55,stroke:#3B82F6,color:#FFFFFF,stroke-width:1.5px;
+
+    class A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q blue;
+
+    style PREPARATION fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+    style MODEL fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+    style TRAINING fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+    style EVALUATION fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+
+    linkStyle default stroke:#3B82F6,stroke-width:1.8px
+```
+
+### Model Development Process
+
+| Stage | Description |
+|---|---|
+| Dataset Preparation | Organizing cattle images with their corresponding breed labels. |
+| Image Preprocessing | Preparing image inputs for EfficientNet-B0. |
+| Model Configuration | Configuring EfficientNet-B0 for the 18-class classification task. |
+| Fine-Tuning | Adapting the model for Indian cattle breed identification. |
+| Forward Propagation | Generating classification outputs from input images. |
+| Loss Calculation | Measuring the difference between predictions and actual labels. |
+| Backpropagation | Computing gradients to update model parameters. |
+| Model Optimization | Updating model weights during training. |
+| Evaluation | Assessing classification performance on the test dataset. |
+
+### Model Evaluation
+
+The trained model is evaluated on the test dataset to measure its ability to identify supported cattle breeds.
+
+<details>
+<summary>Model Performance Summary</summary>
+
+| Evaluation Parameter | Result |
+|---|---|
+|
+
+
 The dataset provides the visual examples used to develop the classification model.
 
 The trained model learns image representations associated with the supported breed categories and uses these learned representations to generate predictions for previously unseen input images.
