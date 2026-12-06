@@ -277,3 +277,72 @@ The model selects the most likely breed based on the classification output.
 | Framework | PyTorch |
 
 ---
+
+
+---
+
+## Image Processing & Prediction Workflow
+
+CattleVision AI follows an image-to-prediction workflow in which uploaded cattle images are transmitted to the backend API, processed and evaluated by the trained EfficientNet-B0 model.
+
+The backend handles the inference request and returns the classification result to the frontend.
+
+### Image Processing Pipeline
+
+```mermaid
+flowchart TD
+
+    A["User Selects Cattle Image"]
+
+    subgraph UPLOAD["IMAGE UPLOAD"]
+        B["Frontend Upload Interface"]
+        C["Image Submission"]
+    end
+
+    subgraph API["BACKEND API"]
+        D["Receive Image Request"]
+        E["Extract Uploaded Image"]
+        F["Validate & Prepare Image"]
+    end
+
+    subgraph PROCESSING["IMAGE PROCESSING"]
+        G["Image Preprocessing"]
+        H["Tensor Conversion"]
+    end
+
+    subgraph INFERENCE["MODEL INFERENCE"]
+        I["Load Fine-Tuned EfficientNet-B0"]
+        J["Execute PyTorch Inference"]
+        K["Generate Class Predictions"]
+        L["Select Predicted Breed"]
+    end
+
+    subgraph RESULT["PREDICTION RESPONSE"]
+        M["Backend Response"]
+        N["Frontend Result Display"]
+    end
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+    K --> L
+    L --> M
+    M --> N
+
+    classDef blue fill:#082F55,stroke:#3B82F6,color:#FFFFFF,stroke-width:1.5px;
+
+    class A,B,C,D,E,F,G,H,I,J,K,L,M,N blue;
+
+    style UPLOAD fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+    style API fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+    style PROCESSING fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+    style INFERENCE fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+    style RESULT fill:#071B33,stroke:#3B82F6,stroke-width:2
+
