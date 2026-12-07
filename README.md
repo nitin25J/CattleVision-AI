@@ -631,3 +631,105 @@ sequenceDiagram
 ---
 
 
+---
+
+## Application Interface & User Interaction
+
+CattleVision AI provides a web-based interface that allows users to interact with the cattle breed classification system without directly interacting with the underlying deep learning model.
+
+The frontend serves as the presentation layer, enabling image submission, communication with the backend API and visualization of prediction results.
+
+### Frontend Interaction Architecture
+
+```mermaid
+flowchart TD
+
+    A["User Accesses Web Application"]
+
+    subgraph INTERFACE["USER INTERFACE"]
+        B["CattleVision AI Homepage"]
+        C["Image Upload Interface"]
+        D["Selected Image Preview"]
+    end
+
+    subgraph REQUEST["REQUEST HANDLING"]
+        E["Submit Image"]
+        F["Send Request to Backend API"]
+    end
+
+    subgraph PREDICTION["AI PREDICTION"]
+        G["Backend Image Processing"]
+        H["EfficientNet-B0 Inference"]
+        I["Predicted Cattle Breed"]
+    end
+
+    subgraph DISPLAY["RESULT PRESENTATION"]
+        J["Receive Prediction"]
+        K["Display Classification Result"]
+    end
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+
+    classDef blue fill:#082F55,stroke:#3B82F6,color:#FFFFFF,stroke-width:1.5px
+
+    class A,B,C,D,E,F,G,H,I,J,K blue
+
+    style INTERFACE fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+    style REQUEST fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+    style PREDICTION fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+    style DISPLAY fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+
+    linkStyle default stroke:#3B82F6,stroke-width:1.8px
+```
+
+### User Interaction Workflow
+
+| Stage | User Interaction | System Response |
+|---|---|---|
+| 01 | Opens the application | Loads the frontend interface. |
+| 02 | Selects a cattle image | Accepts the selected image. |
+| 03 | Submits the image | Sends the image to the backend API. |
+| 04 | Waits for processing | Backend performs model inference. |
+| 05 | Receives prediction | Displays the predicted cattle breed. |
+
+### User Journey Sequence Diagram
+
+```mermaid
+sequenceDiagram
+    autonumber
+
+    actor User
+    participant UI as Web Interface
+    participant API as Backend API
+    participant AI as AI Model
+
+    User->>UI: Open CattleVision AI
+    UI-->>User: Display application interface
+    User->>UI: Select cattle image
+    UI-->>User: Display selected image
+    User->>UI: Submit image for prediction
+    UI->>API: Upload image
+    API->>AI: Process image using EfficientNet-B0
+    AI-->>API: Return predicted breed
+    API-->>UI: Send prediction result
+    UI-->>User: Display cattle breed prediction
+```
+
+### Application Deployment
+
+| Layer | Platform | Purpose |
+|---|---|---|
+| Frontend | Vercel | Hosts the user-facing web application. |
+| Backend | Render | Hosts the image processing and inference API. |
+| Deep Learning | PyTorch | Executes the trained EfficientNet-B0 model. |
+
+---
