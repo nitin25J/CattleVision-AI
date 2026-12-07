@@ -544,7 +544,7 @@ The trained model is evaluated on the test dataset to measure its ability to ide
 |
 
 
-The dataset provides the visual examples used to develop the classification model.
+The dataset provides the visual examples used to develop the classification model....
 
 The trained model learns image representations associated with the supported breed categories and uses these learned representations to generate predictions for previously unseen input images.
 
