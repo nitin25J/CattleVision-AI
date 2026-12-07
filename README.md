@@ -281,6 +281,8 @@ The model selects the most likely breed based on the classification output.
 
 ---
 
+---
+
 ## Image Processing & Prediction Workflow
 
 CattleVision AI follows an image-to-prediction workflow in which uploaded cattle images are transmitted to the backend API, processed and evaluated by the trained EfficientNet-B0 model.
@@ -291,7 +293,6 @@ The backend handles the inference request and returns the classification result 
 
 ```mermaid
 flowchart TD
-
     A["User Selects Cattle Image"]
 
     subgraph UPLOAD["IMAGE UPLOAD"]
@@ -302,7 +303,7 @@ flowchart TD
     subgraph API["BACKEND API"]
         D["Receive Image Request"]
         E["Extract Uploaded Image"]
-        F["Validate & Prepare Image"]
+        F["Validate and Prepare Image"]
     end
 
     subgraph PROCESSING["IMAGE PROCESSING"]
@@ -311,7 +312,7 @@ flowchart TD
     end
 
     subgraph INFERENCE["MODEL INFERENCE"]
-        I["Load Fine-Tuned EfficientNet-B0"]
+        I["Fine-Tuned EfficientNet-B0"]
         J["Execute PyTorch Inference"]
         K["Generate Class Predictions"]
         L["Select Predicted Breed"]
@@ -336,95 +337,67 @@ flowchart TD
     L --> M
     M --> N
 
-    classDef blue fill:#082F55,stroke:#3B82F6,color:#FFFFFF,stroke-width:1.5px;
+    classDef blue fill:#082F55,stroke:#3B82F6,color:#FFFFFF,stroke-width:1.5px
 
-    class A,B,C,D,E,F,G,H,I,J,K,L,M,N blue;
+    class A,B,C,D,E,F,G,H,I,J,K,L,M,N blue
 
     style UPLOAD fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
     style API fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
     style PROCESSING fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
     style INFERENCE fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
-    style RESULT fill:#071B33,stroke:#3B82F6,stroke-width:2
-
-
----
-
-## Dataset & Supported Indian Cattle Breeds
-
-CattleVision AI uses an image dataset containing cattle images for training and evaluating its deep learning classification model.
-
-The dataset supports a multi-class classification task involving **18 selected Indian cattle breeds**. Each image is associated with a breed category, enabling the model to learn visual characteristics and distinguish between different cattle breeds.
-
-### Dataset Overview
-
-| Attribute | Description |
-|---|---|
-| Dataset Type | Cattle Image Dataset |
-| Domain | Indian Cattle Breed Classification |
-| Data Format | Digital Images |
-| Classification Type | Multi-Class Classification |
-| Number of Categories | 18 |
-| Model Training Framework | PyTorch |
-| Model Architecture | EfficientNet-B0 |
-
-### Dataset Processing Workflow
-
-The following diagram illustrates the conceptual relationship between the image dataset, model development and classification.
-
-```mermaid
-flowchart TD
-
-    A["Cattle Image Dataset"]
-
-    subgraph DATA["DATA ORGANIZATION"]
-        B["Image Collection"]
-        C["Breed Category Labels"]
-        D["Labeled Image Dataset"]
-    end
-
-    subgraph PREPARATION["DATA PREPARATION"]
-        E["Image Loading"]
-        F["Image Preprocessing"]
-        G["Model-Compatible Image Data"]
-    end
-
-    subgraph DEVELOPMENT["MODEL DEVELOPMENT"]
-        H["EfficientNet-B0"]
-        I["Model Training & Fine-Tuning"]
-        J["Trained Classification Model"]
-    end
-
-    subgraph EVALUATION["MODEL EVALUATION"]
-        K["Test Dataset"]
-        L["Classification Evaluation"]
-        M["90% Test Accuracy"]
-    end
-
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E
-    E --> F
-    F --> G
-    G --> H
-    H --> I
-    I --> J
-    J --> K
-    K --> L
-    L --> M
-
-    classDef blue fill:#082F55,stroke:#3B82F6,color:#FFFFFF,stroke-width:1.5px;
-
-    class A,B,C,D,E,F,G,H,I,J,K,L,M blue;
-
-    style DATA fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
-    style PREPARATION fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
-    style DEVELOPMENT fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
-    style EVALUATION fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+    style RESULT fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
 
     linkStyle default stroke:#3B82F6,stroke-width:1.8px
 ```
+
+### Step-by-Step Processing
+
+| Stage | Operation | Description |
+|---|---|---|
+| 01 | Image Selection | User selects a cattle image. |
+| 02 | Image Upload | Frontend submits the image to the backend API. |
+| 03 | Image Reception | Backend receives the uploaded image. |
+| 04 | Image Preparation | Image is prepared for model processing. |
+| 05 | Preprocessing | Image transformations are applied. |
+| 06 | Tensor Conversion | Image data is converted into a model-compatible representation. |
+| 07 | Model Inference | EfficientNet-B0 processes the input using PyTorch. |
+| 08 | Classification | Model generates scores for supported breed classes. |
+| 09 | Prediction | The most likely breed is selected. |
+| 10 | Response | Prediction is returned to the frontend. |
+
+### Request-Response Sequence Diagram
+
+```mermaid
+sequenceDiagram
+    autonumber
+
+    actor User
+    participant UI as Frontend
+    participant API as Backend API
+    participant PP as Image Processor
+    participant AI as EfficientNet-B0
+
+    User->>UI: Select cattle image
+    UI->>UI: Prepare upload request
+    UI->>API: Submit image
+    API->>API: Receive image
+    API->>PP: Process uploaded image
+    PP-->>API: Return processed image
+    API->>AI: Send image for inference
+    AI->>AI: Execute PyTorch inference
+    AI-->>API: Return classification output
+    API->>API: Prepare prediction response
+    API-->>UI: Return predicted breed
+    UI-->>User: Display breed prediction
+```
+
+### Prediction Output
+
+The model produces a classification result corresponding to one of the 18 supported cattle breeds.
+
+The backend returns the prediction to the frontend, where it is presented to the user.
+
+---
 
 ### Supported Breed Classification
 
