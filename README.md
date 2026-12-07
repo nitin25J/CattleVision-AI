@@ -522,3 +522,112 @@ The dataset provides the visual examples used to develop the classification mode
 The trained model learns image representations associated with the supported breed categories and uses these learned representations to generate predictions for previously unseen input images.
 
 ---
+
+## Backend Architecture & API Communication
+
+CattleVision AI uses a backend API deployed on Render to handle image upload requests, process incoming cattle images and execute deep learning model inference.
+
+The backend acts as the communication layer between the frontend application and the trained EfficientNet-B0 classification model.
+
+### Backend Architecture Diagram
+
+```mermaid
+flowchart TD
+    A["Frontend Application"]
+
+    subgraph COMMUNICATION["API COMMUNICATION"]
+        B["HTTP Request"]
+        C["Image Upload Payload"]
+    end
+
+    subgraph BACKEND["BACKEND API - RENDER"]
+        D["API Endpoint"]
+        E["Request Handling"]
+        F["Image Extraction"]
+        G["Image Preprocessing"]
+    end
+
+    subgraph INFERENCE["AI INFERENCE ENGINE"]
+        H["PyTorch Runtime"]
+        I["EfficientNet-B0 Model"]
+        J["18-Class Prediction"]
+    end
+
+    subgraph RESPONSE["RESPONSE HANDLING"]
+        K["Prediction Result"]
+        L["API Response"]
+        M["Frontend Result Interface"]
+    end
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+    K --> L
+    L --> M
+
+    classDef blue fill:#082F55,stroke:#3B82F6,color:#FFFFFF,stroke-width:1.5px
+
+    class A,B,C,D,E,F,G,H,I,J,K,L,M blue
+
+    style COMMUNICATION fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+    style BACKEND fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+    style INFERENCE fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+    style RESPONSE fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+
+    linkStyle default stroke:#3B82F6,stroke-width:1.8px
+```
+
+### Backend Responsibilities
+
+| Component | Responsibility |
+|---|---|
+| API Endpoint | Receives requests from the frontend. |
+| Request Handler | Manages incoming image prediction requests. |
+| Image Extraction | Retrieves the uploaded cattle image. |
+| Image Preprocessing | Prepares image data for model inference. |
+| PyTorch Runtime | Executes the deep learning inference process. |
+| EfficientNet-B0 | Performs cattle breed classification. |
+| Response Handler | Returns the prediction result to the frontend. |
+
+### Frontend-Backend Communication
+
+The frontend and backend communicate through HTTP-based API requests.
+
+The following sequence diagram illustrates the request-response interaction.
+
+```mermaid
+sequenceDiagram
+    autonumber
+
+    actor User
+    participant FE as Frontend - Vercel
+    participant BE as Backend API - Render
+    participant ML as PyTorch Model
+
+    User->>FE: Upload cattle image
+    FE->>BE: Send image prediction request
+    BE->>BE: Receive and process image
+    BE->>ML: Pass preprocessed image
+    ML->>ML: Execute EfficientNet-B0 inference
+    ML-->>BE: Return breed prediction
+    BE-->>FE: Send prediction response
+    FE-->>User: Display classification result
+```
+
+### Deployment Configuration
+
+| Component | Hosting Platform | URL |
+|---|---|---|
+| Frontend Application | Vercel | [Open Frontend](https://cattle-vision-ai-iota.vercel.app/) |
+| Backend API | Render | [Open Backend](https://cattlevision-backend.onrender.com) |
+
+---
+
+
