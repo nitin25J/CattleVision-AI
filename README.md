@@ -733,3 +733,83 @@ sequenceDiagram
 | Deep Learning | PyTorch | Executes the trained EfficientNet-B0 model. |
 
 ---
+
+---
+
+## Applications & Real-World Use Cases
+
+CattleVision AI demonstrates how computer vision and deep learning can be applied to Indian livestock identification.
+
+By providing image-based cattle breed predictions, the application can support users who require accessible breed identification without depending entirely on specialized visual expertise.
+
+### Potential Applications
+
+| Application Area | Use Case |
+|---|---|
+| Agriculture & Dairy Farming | Assisting farmers with preliminary cattle breed identification. |
+| Livestock Management | Supporting image-based cattle classification workflows. |
+| Veterinary Services | Providing an AI-assisted reference for supported cattle breeds. |
+| Agricultural Research | Supporting research involving Indian cattle breed classification. |
+| Educational Institutions | Demonstrating practical applications of computer vision and deep learning. |
+| Digital Livestock Platforms | Providing a foundation for integrating automated breed identification into livestock applications. |
+
+### Real-World Application Workflow
+
+```mermaid
+flowchart TD
+    A["Cattle Image"]
+
+    subgraph USERS["POTENTIAL USERS"]
+        B["Farmers"]
+        C["Veterinary Professionals"]
+        D["Agricultural Researchers"]
+        E["Students and Institutions"]
+    end
+
+    subgraph SYSTEM["CATTLE VISION AI"]
+        F["Image Upload"]
+        G["Deep Learning Inference"]
+        H["18-Breed Classification"]
+    end
+
+    subgraph OUTPUT["APPLICATION OUTPUT"]
+        I["Predicted Cattle Breed"]
+        J["AI-Assisted Identification"]
+    end
+
+    A --> F
+    B --> A
+    C --> A
+    D --> A
+    E --> A
+
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+
+    classDef blue fill:#082F55,stroke:#3B82F6,color:#FFFFFF,stroke-width:1.5px
+
+    class A,B,C,D,E,F,G,H,I,J blue
+
+    style USERS fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+    style SYSTEM fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+    style OUTPUT fill:#071B33,stroke:#3B82F6,stroke-width:2px,color:#FFFFFF
+
+    linkStyle default stroke:#3B82F6,stroke-width:1.8px
+```
+
+### Project Impact
+
+- Simplifies preliminary identification of supported Indian cattle breeds.
+- Demonstrates practical implementation of deep learning in agriculture.
+- Makes image-based breed classification accessible through a web application.
+- Establishes a foundation for future AI-powered livestock management solutions.
+
+### Scope and Limitations
+
+CattleVision AI currently supports 18 selected Indian cattle breeds. Its predictions are limited to the categories represented by the trained classification model.
+
+The system should be treated as an AI-assisted identification tool rather than a replacement for expert veterinary or livestock assessment.
+
+---
