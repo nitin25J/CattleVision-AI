@@ -1,5 +1,5 @@
 # CattleVision AI
-### AI-Powered Indian Cattle Breed Identification System
+### AI-Powered Indian Cattle Breed Identification System.
 
 CattleVision AI is a **computer-vision-based web application** that identifies Indian cattle breeds from images using deep learning.
 
